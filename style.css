@@ -1,0 +1,73 @@
+:root {
+  color-scheme: dark;
+  --bg: #121817;
+  --panel: #1b2421;
+  --edge: #36453e;
+  --text: #f3f4e8;
+  --muted: #b1c0b5;
+  --mint: #b9ef9e;
+  --amber: #f4bc68;
+  --light-blue: #9ad6ed;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+.container { width: min(100% - 36px, 968px); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--edge); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 62px; }
+.brand { display: inline-flex; gap: 10px; align-items: center; font-weight: 700; text-decoration: none; }
+.brand-mark { width: 12px; height: 12px; background: var(--mint); transform: rotate(45deg); border-radius: 2px; }
+.source { font-size: .85rem; color: var(--muted); text-underline-offset: .25em; }
+main { padding-block: 34px 42px; }
+h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: .055em; }
+.intro { color: var(--muted); margin: 0 0 25px; line-height: 1.65; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.panel { padding: 20px; border: 1px solid var(--edge); background: var(--panel); border-radius: 14px; }
+.side { display: grid; gap: 18px; }
+.panel-heading { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; }
+h2 { margin: 0; font-size: 1.05rem; }
+.counter { color: var(--mint); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .9rem; }
+
+.board { display: grid; gap: 5px; grid-template-columns: repeat(5, 1fr); width: min(100%, 428px); margin: 16px auto; }
+.cell { display: grid; place-items: center; position: relative; min-width: 0; aspect-ratio: 1; border: 1px solid #3a4e46; border-radius: 7px; background: #263830; }
+.wall { background: repeating-linear-gradient(-45deg, #171d1b, #171d1b 6px, #202a26 6px, #202a26 12px); }
+.goal { border: 2px solid var(--light-blue); background: #243744; }
+.goal::before { content: ""; position: absolute; width: 52%; aspect-ratio: 1; border: 1px solid var(--light-blue); border-radius: 50%; }
+.player, .beacon, .legend i { display: block; }
+.player { width: 45%; aspect-ratio: 1; border-radius: 50%; background: var(--mint); border: 2px solid #e2ffd6; z-index: 1; }
+.beacon { width: 28%; aspect-ratio: 1; background: var(--amber); transform: rotate(45deg); border-radius: 2px; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 17px; color: var(--muted); font-size: .82rem; }
+.legend span { display: flex; align-items: center; gap: 7px; }
+.legend i { width: 10px; height: 10px; }
+.legend-player { background: var(--mint); border-radius: 50%; }
+.legend-beacon { background: var(--amber); transform: rotate(45deg) scale(.82); }
+.legend-wall { border: 1px solid var(--muted); background: #171d1b; }
+.legend-goal { border: 1px solid var(--light-blue); border-radius: 50%; }
+.movement { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 16px; }
+.movement span { color: var(--muted); font-size: .78rem; margin-left: 4px; }
+
+button, select { border: 1px solid var(--edge); border-radius: 7px; font: inherit; color: var(--text); background: #283831; min-height: 42px; }
+button { padding: 7px 13px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--mint); }
+button:disabled { opacity: .52; cursor: default; }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.control label { display: block; margin-top: 13px; font-size: .85rem; color: var(--muted); }
+.control p { margin: 8px 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.control select, .control button { width: 100%; margin-top: 9px; }
+.control select { padding-inline: 8px; }
+.control .status { min-height: 42px; }
+.control .status[data-phase="settled"], .control .network-status[data-online="true"] { color: var(--mint); }
+.control .status[data-phase="retry"], .control .network-status[data-online="false"] { color: var(--amber); }
+.primary { background: var(--mint); color: #1a2b18; font-weight: 700; }
+.muted { background: transparent; }
+
+@media (max-width: 700px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 16px; }
+  main { padding-top: 24px; }
+  .movement button { min-width: 44px; }
+}

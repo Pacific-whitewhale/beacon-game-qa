@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="信标试炼游戏测试，通过可重复的弱网、断线重连和奖励结算场景验证玩家反馈。">
+  <title>信标试炼 · 游戏测试</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="信标试炼首页"><span class="brand-mark" aria-hidden="true"></span>信标试炼</a>
+      <a class="source" href="https://github.com/Pacific-whitewhale/beacon-game-qa/blob/main/docs/test-plan.md">查看测试用例 ↗</a>
+    </div>
+  </header>
+  <main class="container">
+    <h1>信标试炼</h1>
+    <p class="intro">收集 3 枚信标，抵达传送门。切换网络条件，观察结算和奖励到账。</p>
+    <div class="layout">
+      <section class="panel field" aria-labelledby="map-heading">
+        <div class="panel-heading">
+          <h2 id="map-heading">试炼地图</h2>
+          <span id="progress" class="counter" aria-live="polite">0 / 3 信标</span>
+        </div>
+        <div id="board" class="board" aria-label="5 行 5 列试炼地图"></div>
+        <div class="legend" aria-label="地图图例">
+          <span><i class="legend-player"></i>玩家</span>
+          <span><i class="legend-beacon"></i>信标</span>
+          <span><i class="legend-wall"></i>障碍</span>
+          <span><i class="legend-goal"></i>传送门</span>
+        </div>
+        <div class="movement" aria-label="方向控制">
+          <button type="button" data-move="left" aria-label="向左">←</button>
+          <button type="button" data-move="up" aria-label="向上">↑</button>
+          <button type="button" data-move="down" aria-label="向下">↓</button>
+          <button type="button" data-move="right" aria-label="向右">→</button>
+          <span>也可用方向键</span>
+        </div>
+      </section>
+      <div class="side">
+        <section class="panel control" aria-labelledby="network-heading">
+          <h2 id="network-heading">网络模拟</h2>
+          <p>网络条件仅作用于本局奖励结算。</p>
+          <label for="profile">网络预设</label>
+          <select id="profile">
+            <option value="normal">稳定网络 · 80 ms</option>
+            <option value="slow">高延迟 · 1000 ms</option>
+            <option value="lost">首次结算回执丢失</option>
+          </select>
+          <button type="button" id="connection" class="secondary">模拟断线</button>
+          <p id="network-status" class="network-status" aria-live="polite"></p>
+        </section>
+        <section class="panel control" aria-labelledby="reward-heading">
+          <div class="panel-heading">
+            <h2 id="reward-heading">奖励结算</h2>
+            <span class="counter"><output id="reward" aria-label="已到账点数">0</output> 点</span>
+          </div>
+          <p id="status" class="status" role="status"></p>
+          <button type="button" id="settle" class="primary" disabled>提交结算</button>
+          <button type="button" id="new-run" class="muted">重新开局</button>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
